@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback, RefObject } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import type { RefObject } from 'react';
 
 interface ScrollProgressOptions {
     threshold?: number; // 0-1, when element is considered "in view"
