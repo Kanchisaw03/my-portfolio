@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply text-lab-text font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-color: #FDF4F5; /* Base color, layered background handled by BackgroundSystem */
+  }
+
+  ::selection {
+    @apply bg-lab-pink text-lab-text;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-md border border-white/30 shadow-glass;
+  }
+
+  .glass-subtle {
+    @apply bg-white/40 backdrop-blur-sm border border-white/20 shadow-glass-sm;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 ease-out;
+  }
+
+  .glass-card:hover {
+    @apply shadow-lift;
+    transform: translateY(-4px);
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-lab-accent text-white rounded-full font-medium 
+           shadow-soft transition-all duration-300 ease-out
+           hover:shadow-glass hover:-translate-y-1;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/60 text-lab-text rounded-full font-medium 
+           border border-lab-pink/40 shadow-soft transition-all duration-300 ease-out
+           hover:bg-white/80 hover:shadow-glass hover:-translate-y-1;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-20;
+  }
+
+  .floral-ring {
+    @apply relative rounded-full;
+    background: linear-gradient(135deg, #F5D5E0 0%, #E8E0F0 50%, #FFF5EE 100%);
+  }
+}
+
+@layer utilities {
+  .text-shadow-soft {
+    text-shadow: 0 2px 4px rgba(212, 165, 165, 0.1);
+  }
+
+  .depth-back {
+    transform: translateZ(-20px) scale(0.98);
+  }
+
+  .depth-front {
+    transform: translateZ(20px);
+  }
+
+  /* Hide scrollbar for horizontal scroll areas */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
